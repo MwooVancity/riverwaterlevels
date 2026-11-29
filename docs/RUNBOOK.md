@@ -42,3 +42,12 @@ GitHub Actions `refresh.yml` is the only deployer (push to main, every 30 min fa
 
 ## Things only you can do
 Publisher name and contact email; the corrections policy page; source-permission visits (USACE, TVA, Recreation.gov) and keys (USGS HIVIS cameras, Recreation.gov RIDB, AirNow); a free outside uptime monitor (for example UptimeRobot) watching https://riverwaterlevels.com/status.json and https://riverwaterlevels.com/_truth.json; Search Console verification; the consent banner before ads; running the gates when you have paused them.
+
+## From CLAUDE.md (moved verbatim 2026-11-28; still rules)
+- New source: `data/sources.json` row (quoted terms, credit, `read_on`), `collect.py` `fetch_extras`, `tools/gen_cache_shape.py`, one `b_*` block, four states. Breakage: `docs/RUNBOOK.md`.
+- Cloud runs: `gh workflow run dryrun.yml --ref check -f review="<ids or paths>"` (phone shots) or `-f speed="<paths>"`. Nightly practice release adds one queued page of each kind (`tools/release.py --every-kind`).
+- Pages enter Google only via `tools/open_wave.py`. Release daily in the cloud (`refresh.yml`); by hand `tools/release.py N`, `open_wave.py N --apply`. `tools/index_live.py` by hand only.
+- Session start: `python -I tools/watchdog.py`. Gates once per batch, in the cloud. Dashboard: watchdog run Summary tab (`tools/ops_summary.py`), no secrets.
+- Cloudflare free, per account (shared with asmrregistry): 5 crons (4 used), 1,000 KV writes/day, 100k requests/day, 20,000 files, 10 ms CPU.
+- Non-US: own sources row, local unit + feet, agency labels; a dead feed stales only its page. New country: `lib/world.py` `PROVED`, `COVER`; outages never pull live pages.
+- UI: one colour, white cards, agency status colours from `lib/common.py` OFFICIAL on a border, bar or swatch with the word beside; a flood warning reads bold red (`lib/core.py` FLOOD_RED; advisories and watches keep agency colours) and every alert links the official NWS page (owner 11-14). Nothing collapsed on Now (readers with ADHD or autism); tiles: flow, gage height, is-this-normal, 6 h change, NWS forecast or "Not issued", water temperature, rain 24 h, air, sunset.
