@@ -9,6 +9,7 @@ MAX_GZ = 90000  # pilot pages are about 48 KB compressed; tail pages carry fewer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.common import ROOT, SITE_URL, MOJI, demoji, r1
 
+NWS_QUOTED = r'(?s)<section[^>]*id="(?:flood_impacts|low_water|alerts|hydronotes|wpc_outlooks)".*?</section>'  # blocks quoting NWS text word for word: its own typos and words are never reworded, so the spelling rules skip them
 BANNED = [r"(?<![\d.,])\b1 (?:gauges|rivers|years|days|hours|readings)\b",  # "View all 1 gauges" on the live home page (crawl 2026-11-04)
           r"\bin our data\b", r"\bpage as built\b", r"live check did not answer", r"\(water first\)",  # hater round 2 (2026-10-27): builder's jargon a reader cannot parse
           r"\bForecast page\b", r"\bsecond .{0,20}page\b", r"prototype", r"(?<!FERC )licen[cs]e(?!d under the Open Government| - Canada)", r"\bConf\b", r"\bSr\d{3,}", r"__[A-Z_]+__", r"\bundefined\b", r"\bNaN\b", r"\bNone\b", r"Unnamed [a-z ]*(boat ramp|fishing spot)", r"-?\b9{5,}\b", r"(?<!ZIP )(?<!\d)-?999\d{2,}\b", r"\b20\d\d-\d\d-\d\d[T ]\d\d:\d\d", r"&lt;/?[a-zA-Z]+[\s>&/]"]  # last: source HTML shown to the reader as text (NWS impact link, Clear Creek 2026-10-26)  # the last three (the ISO one: a raw machine timestamp shown to a reader; the other two: USGS sentinel values (-999999) must never be shown as readings)
@@ -75,7 +76,7 @@ def ui_checks(body, plain=True):
         t = re.sub(r"<[^>]+>", " ", mm.group(1) + " " + mm.group(2))
         if re.search(JARGON, t, re.I):
             bad.append("jargon in stat tile: %r" % t.strip()[:50])
-    vis = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", body, flags=re.S))
+    vis = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", re.sub(NWS_QUOTED, " ", body), flags=re.S))  # fix list 2026-11-28 (Sope Creek): the NWS's own "near the bridge..and" is quoted, never reworded
     mm = re.search(r"[A-Za-z0-9)]\.\.(?!\.)|\.\s\.\s", vis)
     if mm:
         bad.append("double full stop near %r" % vis[max(0, mm.start() - 30):mm.end() + 20].strip())
@@ -516,13 +517,15 @@ def check_html(h, rel):
     text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</t[dh]>", " | ", re.sub(r"(?s)<(pre|code|textarea)\b.*?</\1>", " ", body)))  # code samples (the embed snippet, its copy box on each page) are meant to show markup; a line or cell break is a break, not a space ("Truckee<br>Truckee River")
     for mm in re.finditer(r"fetch\(\s*['\"](https?:)?//[^'\"]*waterdata\.usgs\.gov", h):  # USGS is the one keyed, metered API: readings come from our stored copy (NWS alerts are keyless and stay direct)
         bad.append("page script calls USGS directly (%r): live readings must come from our stored copy" % h[mm.start():mm.start() + 60])
+    text_nws = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</t[dh]>", " | ", re.sub(r"(?s)<(pre|code|textarea)\b.*?</\1>", " ", re.sub(NWS_QUOTED, " ", body))))
     for pat in BANNED:
-        for mm in re.finditer(pat, text):
-            bad.append("banned %r near %r" % (pat, text[max(0, mm.start() - 25):mm.end() + 25].strip()))
-    own = re.sub(r'(?s)<section[^>]*id="(?:flood_impacts|low_water|alerts|hydronotes|wpc_outlooks)".*?</section>', " ", body)  # quoted NWS text is never reworded: "Meramec State Park park is flooded" is the NWS's own sentence (release 2026-11-07); wpc_outlooks quotes NWS storm reports ("Flooding on on ramp to north bound 101", Russian River 2026-11-15)
+        tx = text_nws if "licen" in pat else text  # fix list 2026-11-28 (Cagles Mill Lake): the NWS's own "licensed areas inaccessible" is quoted, never reworded; the word is banned as our jargon
+        for mm in re.finditer(pat, tx):
+            bad.append("banned %r near %r" % (pat, tx[max(0, mm.start() - 25):mm.end() + 25].strip()))
+    own = re.sub(NWS_QUOTED, " ", body)  # quoted NWS text is never reworded: "Meramec State Park park is flooded" is the NWS's own sentence (release 2026-11-07); wpc_outlooks quotes NWS storm reports ("Flooding on on ramp to north bound 101", Russian River 2026-11-15)
     own = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</t[dh]>", " | ", re.sub(r"(?s)<(pre|code|i)\b.*?</\1>", " ", own)))  # <i>: scientific names, where "Menidia menidia" is the name (2026-11-14)
     for mm in re.finditer(r"\b([A-Za-z]+) \1\b", own, re.I):  # words only: "19 19" is a day and an hour in "2026-10-19 19:38", not a typo
-        if mm.group(1).lower() not in ("had", "that", "walla", "ro", "bora", "baden"):  # real names: Walla Walla River, a German "Ro Ro Anlage" ramp (2026-11-03)
+        if mm.group(1).lower() not in ("had", "that", "walla", "ro", "bora", "baden", "paw", "wis"):  # real names: Walla Walla River, a German "Ro Ro Anlage" ramp (2026-11-03); Paw Paw Tunnel (C&O Canal), La Wis Wis Campground (Gifford Pinchot NF), fix list 2026-11-28
             bad.append("doubled word %r near %r" % (mm.group(0), own[max(0, mm.start() - 40):mm.end() + 40].strip()))
     for sec in re.findall(r'<section class="card blk".*?</section>', body, re.S):
         sid = re.search(r'id="([^"]+)"', sec).group(1)

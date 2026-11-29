@@ -473,8 +473,10 @@ def run():
     assert beyond([7, None, None, None, 3543.6, 3572.2, 3590.7, None, None, None], 3537.3, "ft")[0] == "below 25th", "a lake under the lowest published percentile (Powell: 25th) read as no statistics"
     import check as check_
     pg = lambda t: '<html><head><link rel="canonical" href="x"></head><body><h1>x</h1><main>%s</main></body></html>' % t
-    assert not [b for b in check_.check_html(pg("Walla Walla River | Ro Ro Anlage"), "x") if "doubled" in b], "a real place name with a doubled word failed the page"
-    assert [b for b in check_.check_html(pg("Wis Wis campground"), "x") if "doubled" in b], "a doubled word typo passed"
+    assert not [b for b in check_.check_html(pg("Walla Walla River | Ro Ro Anlage | Paw Paw Tunnel Campsite | La Wis Wis Campground"), "x") if "doubled" in b], "a real place name with a doubled word failed the page"
+    assert [b for b in check_.check_html(pg("the on on campground"), "x") if "doubled" in b], "a doubled word typo passed"
+    _nq = '<section id="flood_impacts"><p>Columns Drive near the bridge..and Lakeview licensed areas inaccessible.</p></section>'  # fix list 2026-11-28: the NWS's own words, quoted
+    assert not [b for b in check_.check_html(pg(_nq), "x") if "full stop" in b or "licen" in b] and [b for b in check_.check_html(pg("<p>near the bridge..and</p>"), "x") if "full stop" in b] and [b for b in check_.check_html(pg("<p>our licence</p>"), "x") if "licen" in b], "quoted NWS text failed the spelling rules, or our own '..' or 'licence' passed"
     assert check_.kind_of("danube/pfelling/index.html") in check_.CARRYABLE and check_.kind_of("river/x/y/index.html") in check_.CARRYABLE, "a failing world or gauge page stops the whole deploy instead of keeping its live copy"
     with tempfile.TemporaryDirectory() as t:
         nd, od = os.path.join(t, "next"), os.path.join(t, "dist")
@@ -926,7 +928,7 @@ def probe(warn, square, pages):
           about="%s %s" % (fcfs, "Own words for %s here." % n), address="P.O. Box 309, Carbondale, CO") for i, n in enumerate(("ALPHA", "BETA", "GAMMA"))]}
     h2 = b3r.b_recreation({"rec": {"ridb": sh}, "zone": zoneinfo.ZoneInfo("America/New_York")})["body"]
     assert h2.count("first-come, first-served") == 1 and h2.count("P.O. Box 309, Carbondale, CO") == 1 and h2.count("Own words for") == 3 and h2.count("is listed once, under the first site") == 1 and "same as listed" not in h2, "RIDB: a shared address or sentence was repeated, an address was split, a note repeated, or a site's own words were dropped"
-    assert not b3r._ridb_ok("Follow Highway 131 to the fork and and stay left.") and not b3r._ridb_ok("the picnic pavilion Pavilion is 15 miles") and not b3r._ridb_ok("Open (May to Sept.") and not b3r._ridb_ok("None.") and b3r._ridb_ok("Open (May to Sept.)") and not b3r._ridb_ok("take the second left ( Look for the sign )"), "RIDB: a doubled word, a lone bracket or 'None.' passed into a page"
+    assert not b3r._ridb_ok("Follow Highway 131 to the fork and and stay left.") and not b3r._ridb_ok("the picnic pavilion Pavilion is 15 miles") and not b3r._ridb_ok("Open (May to Sept.") and not b3r._ridb_ok("None.") and b3r._ridb_ok("Open (May to Sept.)") and not b3r._ridb_ok("take the second left ( Look for the sign )") and not b3r._ridb_ok("Blue Ridge Parkway in North Carolina..") and not b3r._ridb_ok("near the bridge..and water") and not b3r._ridb_ok("Ranger Station<p>60 Enloe Road") and b3r._ridb_ok("Turn at mile 4.5. Then left."), "RIDB: a doubled word, a lone bracket, a double full stop, raw HTML or 'None.' passed into a page"
     # PLAN 20: new block types without a review stay hidden
     from lib import page as _pgx
     rb_, rv_ = _pgx.reviewed_blocks, os.environ.pop("RWL_REVIEW", None)

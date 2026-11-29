@@ -751,6 +751,8 @@ def build_tab(tab, G, pages):
         title = title.replace(": live water level and flow", ": water level and flow today", 1)
     if G.get("coast"):  # keyword debate 2026-11-06: the title leads with the searched words ("san diego tides" 50,000), the station after; 'tide chart' 5,000 at all 13 coasts
         stn = river if [w for w in re.findall(r"[A-Za-z]{4,}", river) if w.lower() not in place.lower()] else ""  # "Sewells Point at Norfolk": the station's own name is in the H1, so the title carries it (release 2026-11-11); "San Diego Bay" adds no word
+        if stn.lower().startswith(place.lower() + " "):  # fix list 2026-11-28: "South Padre Island tides: South Padre Island CG Station ..." named the place twice (check.py keyword stuffing); the place already leads
+            stn = stn[len(place) + 1:]
         # Keyword Planner 2026-11-13 (US): '<place> tide chart' 1K-10K at all 30 live coasts (PLAN 25c); named only while the chart draws NOAA's predicted tide
         _sc = None if G.get("tables") else by_id.get("stage_chart")
         tc_ = "tide chart, " if _sc and "predicted tide" in _sc["body"] else ""

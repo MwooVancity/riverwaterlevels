@@ -360,7 +360,7 @@ def hero(G, pages=None):
         if G.get("lake"):
             cap += "" if G["row"].get("natural") else " An operator raises and lowers a reservoir on purpose; this compares with past years, not with the operator's target."  # Great Salt Lake has no operator
     else:
-        pct_med, cap = "", "" if G["feed"] or G.get("coast") else out_[1] if out_ else ("No daily percentile in the %s feed this page reads." % G["agy"]["short"]) if G.get("agy") else "No percentile: no published statistics for this date."
+        pct_med, cap = "", "" if G["feed"] or G.get("coast") else out_[1] if out_ else ("No daily percentile in the %s feed this page reads." % G["agy"]["short"]) if G.get("agy") else "No percentile: USGS is not publishing flow here now, and its daily statistics for this gauge are for flow." if G.get("stage_only") and G["rec"].get("stats") and (G["rec"].get("stats_code") or "00060") == "00060" and not G.get("lake") else "No percentile: no published statistics for this date."  # fix list 2026-11-28 (Barren River at Finney, Salcha, Muskegon, Chicago River): flow withheld, gage height only; the flow statistics exist, so "no published statistics" was false
     sg = G["sg"]
     stage_txt = ("%.2f" % sg[-1][1]) if sg else "–"
     stage_unit = UNITS.get(sg[-1][2].get("unit_of_measure"), sg[-1][2].get("unit_of_measure") or "ft") if sg else "ft"

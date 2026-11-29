@@ -6,3 +6,12 @@
 2026-11-16	page-check: says '...' while legacy/stats holds this gauge's USGS daily statistics
 2026-11-16	site-check: says '...' while legacy/stats holds this gauge's USGS daily statistics
 2026-11-19	page-check: banned '-?N\\d{N,}\\b'
+2026-11-28	page-check: says '...' while legacy/stats holds this gauge's USGS daily statistics
+2026-11-28	site-check: says '...' while legacy/stats holds this gauge's USGS daily statistics
+2026-11-28	page-check: double full stop
+2026-11-28	page-check: banned '-?N\\d{N,}\\b'
+2026-11-28	page-check: next NWS impact N ft above the reading: the thresholds are not stages (publish
+2026-11-28	page-check: doubled word '...'
+2026-11-28	page-check: banned '(?<!FERC )licen[cs]e(?!d under the Open Government| - Canada)'
+2026-11-28	page-check: banned '&lt;/?[a-zA-Z]+[\\s>&/]'
+2026-11-28	page-check: Google keyword stuffing: the title repeats '...'
