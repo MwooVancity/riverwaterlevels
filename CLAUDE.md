@@ -4,7 +4,7 @@ Status: PLAN.md (history docs/plan-history.md). Where a rule names code, the cod
 
 ## HARD, ABOVE EVERYTHING: make as much money as possible (owner 2026-11-20)
 Every decision is judged first by: does this earn more money, now or later, inside truth and Google's rules (a penalised site earns $0)? Small waters are never dropped for being small: order by money, ship all that pass the gates. 25 a day unless `data/release-pause-until.txt` holds a date. Consult ChatGPT in Chrome before plan-changing decisions, this objective first.
-HARD trim (owner 11-28): CLAUDE.md and PLAN.md stay under 8,000 bytes each, no finished items in PLAN.md; trim after every batch, archive whole text in docs/, never raise the cap. `tools/review_gate.py` refuses the push.
+HARD trim (owner 11-28): PLAN.md max 5,120 bytes, CLAUDE.md 8,192, no finished items, no PLAN line over 400; archive whole text in docs/, never raise a cap. `~/.claude/hooks/plan-gate.mjs` blocks every stop.
 
 ## HARD, FIRST: the reader (owner 2026-11-14, twice)
 A swimmer, kayaker, sailor, surfer, angler, tuber or boater going out for fun today, on a phone, 30 seconds; never a hydrologist. Order: live alert, water now, weather, level and flow, getting on the water, forecast, past years. Flood material only when near, alerted, forecast or unknown (`impacts_near`), else bottom fold. One static page per gauge, official data, English.
