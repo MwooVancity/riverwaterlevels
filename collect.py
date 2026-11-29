@@ -2037,8 +2037,9 @@ LAKE_USACE = {k: tuple(v) for k, v in json.load(open(os.path.join(ROOT, "data", 
 
 
 def usace_levels(js, loc):
-    """{'top': (ft, datum), 'bottom': (ft, datum) or absent} from one CWMS '<loc>.Elev*' reply in ft. Raises when the reply has no Top of
-    Conservation or a parameter that is not 'Elev (ft <DATUM>)' (never a guessed unit or datum); the previous cache is then kept."""
+    """{'top': ([[iso, ft], ...] over a year, datum), 'bottom': (ft, datum) or absent} from one CWMS '<loc>.Elev*' reply in ft. Raises when the reply has
+    no Top of Conservation, a parameter that is not 'Elev (ft <DATUM>)' (never a guessed unit or datum), or a target that moves in steps
+    (interpolate not 'true': the values between points are not ours to guess); the previous cache is then kept."""
     out = {}
     for x in js["location-levels"]["location-levels"]:
         key = {loc + ".Elev.Inst.0.Top of Conservation": "top", loc + ".Elev.Inst.0.Bottom of Operating": "bottom"}.get(x.get("name"))
@@ -2047,9 +2048,17 @@ def usace_levels(js, loc):
         m = re.fullmatch(r"Elev \(ft ([A-Z0-9]+)\)", x["values"]["parameter"])
         if not m:
             raise RuntimeError("CWMS %s parameter %r is not ft on a named datum" % (x["name"], x["values"]["parameter"]))
-        now = parse_t(now_iso())  # CWMS sends about -24 h to +24 h: take the point nearest now, never the last (tomorrow's) one (review 2026-11-28)
-        pts = [v for s in x["values"]["segments"] for v in s["values"]]
-        out[key] = (float(min(pts, key=lambda v: abs((parse_t(v[0]) - now).total_seconds()))[1]), m.group(1))
+        pts = sorted([[v[0], float(v[1])] for s in x["values"]["segments"] for v in s["values"]], key=lambda v: parse_t(v[0]))
+        if not pts:
+            raise RuntimeError("CWMS %s has no values" % x["name"])
+        flat = max(v for _, v in pts) - min(v for _, v in pts) < 0.1
+        if key == "bottom":
+            if flat:  # a moving bottom is left out, never picked at a guess
+                out[key] = (pts[-1][1], m.group(1))
+            continue
+        if not flat and any(str(s.get("interpolate")).lower() != "true" for s in x["values"]["segments"]):
+            raise RuntimeError("CWMS %s moves in steps, not a curve" % x["name"])
+        out[key] = (pts, m.group(1))
     if "top" not in out:
         raise RuntimeError("CWMS has no Top of Conservation for %s" % loc)
     return out
@@ -2065,10 +2074,12 @@ def fetch_ncat(lat, lon, frm, to, m):
 
 def fetch_usace_pool(office, loc, rec):
     """USACE CWMS seasonal target pool ('Top of Conservation', the guide curve) and Bottom of Operating, in the datum CWMS states; preliminary, USACE.
-    One CWMS call a day per mapped lake: an office-wide mask ('*.Elev.Inst.0.*') returns ORA-20998 (tried 2026-11-27), so it is per location.
+    The whole curve (half a year each side) is stored and lib/blocks3 reads today's value off it at build time: a stored single value read 'today' for days
+    while Allatoona's target fell 0.28 ft a day (2026-11-28). One CWMS call a day per mapped lake: an office-wide mask ('*.Elev.Inst.0.*') returns ORA-20998 (tried 2026-11-27), so it is per location.
     When the gauge's datum differs, the NCAT shift is fetched once per site and kept (it never changes); a failed NCAT stores None and the page holds the line."""
-    lv = usace_levels(json.loads(get_text("https://cwms-data.usace.army.mil/cwms-data/levels?office=%s&level-id-mask=%s&unit=EN&format=json" % (office, urllib.parse.quote(loc + ".Elev*")), headers={"Accept": "application/json;version=2"})), loc)
-    out = {"fetched_at": now_iso(), "office": office, "loc": loc, "datum": lv["top"][1], "top_ft": lv["top"][0]}
+    day = lambda n: (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=n)).strftime("%Y-%m-%dT00:00:00Z")
+    lv = usace_levels(json.loads(get_text("https://cwms-data.usace.army.mil/cwms-data/levels?office=%s&level-id-mask=%s&unit=EN&format=json&begin=%s&end=%s" % (office, urllib.parse.quote(loc + ".Elev*"), day(-183), day(183)), headers={"Accept": "application/json;version=2"})), loc)
+    out = {"fetched_at": now_iso(), "office": office, "loc": loc, "datum": lv["top"][1], "curve": lv["top"][0]}
     if "bottom" in lv and lv["bottom"][1] == lv["top"][1]:
         out["bottom_ft"] = lv["bottom"][0]
     gd = str((((rec.get("meta") or {}).get("loc")) or {}).get("vertical_datum") or "").replace(" ", "").upper()
@@ -2078,7 +2089,7 @@ def fetch_usace_pool(office, loc, rec):
             out["shift"] = old
         else:
             try:
-                out["shift"] = {"from": out["datum"], "to": gd, "ft": fetch_ncat(rec["lat"], rec["lon"], out["datum"], gd, round(out["top_ft"] * 0.3048, 3))}
+                out["shift"] = {"from": out["datum"], "to": gd, "ft": fetch_ncat(rec["lat"], rec["lon"], out["datum"], gd, round(out["curve"][0][1] * 0.3048, 3))}
             except Exception as e:
                 note("ncat", "failed", e)
                 out["shift"] = {"from": out["datum"], "to": gd, "ft": None}
@@ -2412,7 +2423,7 @@ def fetch_extras(site, rec, h, log):
             continue
         early = key == "fieldmeas" and rec.get("fieldmeas") is not None and "chan" not in rec["fieldmeas"]  # one early refresh per gauge for depth (2026-11-09): 216 gauges x 2 calls once; new gauges fetch it anyway
         early = early or (key == "floodtide" and rec.get("floodtide") is None and (stamp.get(key) or "") < "2026-11-14T15" and now_iso() < "2026-11-21")  # one early refetch: a 404 for flood levels was stamped as read (Clearwater 8726706, 2026-11-14); 3 NOAA calls per coast once
-        early = early or (key == "usace_pool" and "top_ft" not in (rec.get("usace_pool") or {"top_ft": 0}))  # 2026-11-27 new shape (one call, datum named): a cache in the old shape refetches once
+        early = early or (key == "usace_pool" and "curve" not in (rec.get("usace_pool") or {"curve": 0}))  # 2026-11-28 new shape (the year's curve): a cache in the old shape refetches once
         early = early or (key == "peaks" and any(len(r) < 5 for r in ((rec.get("peaks") or {}).get("rows") or [])))
         early = early or (key == "floodfreq" and rec.get("floodfreq") is not None and rec["floodfreq"].get("rangev") != 2)  # peer review #7: one early refresh for the 1% row's record years, about 264 StreamStats calls once  # PLAN 17: one early refresh for the qualifier codes, about 264 gauges x 1 call once
         if not want and not early and not (due(stamp.get(key), 720) if key in MONTHLY else week_due(stamp.get(key), site) if key in WEEKLY else daily_due(stamp.get(key)) if key in DAILY else due(stamp.get(key), 24 if NEXT and key in ("near_wtemp", "cameras") else 6)):

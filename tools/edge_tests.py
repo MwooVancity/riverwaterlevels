@@ -364,7 +364,7 @@ def run():
     lv_ = collect.imi_live("station_id,longitude,latitude,time,Water_Level_OD_Malin\n,degrees_east,degrees_north,UTC,metres\nGalway Port,-9.048,53.269,2026-11-10T02:20:00Z,0.409\nGalway Port 2,-9.047911,53.26926,2026-11-10T02:20:00Z,0.534\nGalway Port,-9.048,53.269,2026-11-10T02:10:00Z,0.38\nHowth Water Level 2,-6.06,53.39,2026-11-10T02:20:00Z,NaN\n")
     assert lv_["Galway Port"]["series"] == [["2026-11-10T02:10:00+00:00", 0.38], ["2026-11-10T02:20:00+00:00", 0.409]] and lv_["Galway Port 2"]["series"][-1][1] == 0.534 and "Howth Water Level 2" not in lv_, "Irish live tides: sensors mixed, order wrong, or a NaN kept"
     from lib import blocks3 as b3_
-    up_ = {"office": "SAM", "loc": "Allatoona", "fetched_at": "2026-11-09T14:00:00+00:00", "datum": "NGVD29", "top_ft": 831.6522, "bottom_ft": 800.0, "shift": {"from": "NGVD29", "to": "NAVD88", "ft": 0.075}}
+    up_ = {"office": "SAM", "loc": "Allatoona", "fetched_at": "2026-11-09T14:00:00+00:00", "datum": "NGVD29", "curve": [["2026-10-01T00:00:00Z", 840.0], [iso(t0_ - datetime.timedelta(days=1)), 831.9284], [iso(t0_ + datetime.timedelta(days=1)), 831.376], ["2026-12-31T00:00:00Z", 823.0]], "bottom_ft": 800.0, "shift": {"from": "NGVD29", "to": "NAVD88", "ft": 0.075}}
     ug_ = lambda lake, vd, alt, lv, p=up_, site="02393500": {"site": site, "lake": lake, "now": t0_, "zone": zoneinfo.ZoneInfo("America/New_York"), "sg": [(t0_, lv, {})], "rec": {"usace_pool": p, "meta": {"loc": {"vertical_datum": vd, "altitude": alt}}}}
     u_ = b3_.usace_full(ug_("00062", "NAVD88", 0.18, 829.65))  # Allatoona 2026-11-27: gauge datum 0.18 ft NAVD88, Corps NGVD29, NCAT +0.075 ft
     assert abs(u_["top"] - 831.7272) < 1e-6 and abs(u_["level"] - 829.83) < 1e-6 and b3_.target_words(u_) == "About 1.9 ft below the Corps seasonal target (831.7 ft today)", "Corps target: shift or gauge-datum altitude not applied, or wording/rounding wrong: %r" % (u_,)
@@ -379,14 +379,25 @@ def run():
     assert ue_ and "Unknown" in ue_["body"] and "seasonal target (" not in ue_["body"], "Corps target: CWMS empty or not read must say Unknown"
     ub_ = b3_.b_reservoir(ug_("00062", "NAVD88", 0.18, 829.65))
     assert "About 1.9 ft below the Corps seasonal target (831.7 ft today)." in ub_["body"] and "Bottom of operating pool" in ub_["body"] and "800.08 ft" in ub_["body"] and "full" not in ub_["body"].lower() and not ub_["amber"], "Corps target block: lead, bottom of operating pool or wording wrong"
+    un_ = b3_.usace_full(dict(ug_("00062", "NAVD88", 0.18, 829.65), now=t0_ + datetime.timedelta(days=1)))
+    assert abs(un_["top_raw"] - 831.376) < 1e-6, "Corps target: a day-old read still showed the read day's target as today"
+    uc_ = b3_.usace_full(ug_("00062", "NAVD88", 0.18, 529.5, dict(up_, curve=[["2026-05-28T00:00:00Z", 552.0], ["2027-05-28T00:00:00Z", 552.0]])))
+    assert isinstance(uc_, str) and "seasonal" in uc_, "Corps target: a level constant all year was shown as seasonal (Barren River Lake 2026-11-28)"
+    assert isinstance(b3_.usace_full(ug_("00062", "NAVD88", 0.18, 829.65, dict(up_, curve=up_["curve"][:2]))), str), "Corps target: the curve was carried past its last point"
+    assert isinstance(b3_.usace_full(ug_("00062", "NAVD88", 0.18, 829.65, {"fetched_at": up_["fetched_at"], "datum": "NGVD29", "top_ft": 831.6})), str), "Corps target: an old-shape cache (one value) was shown as today"
+    assert b3_.curve_at([["2026-01-01T00:00:00Z", 1.0], ["2026-01-01T00:00:00Z", 2.0]], datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)) == 2.0, "Corps curve: a repeated point divided by zero"
+    assert "USGS reads 829.65 ft above its gauge zero, which USGS puts 0.18 ft above NAVD88. The Corps publishes its target as 831.65 ft on NGVD29. Both moved to NAVD88, they are 829.83 ft (lake) and 831.73 ft (target)." in ub_["body"], "why the numbers differ: a number, base or order is wrong"
+    assert "Why the numbers differ" not in b3_.b_reservoir(ug_("00062", "NAVD88", 0.18, 829.65, site="02334400"))["body"], "why the numbers differ: shown outside the pilot lake"
     assert b3_.b_reservoir(dict(ug_("00062", "NAVD88", 0.18, 829.65), now=t0_ + datetime.timedelta(hours=80)))["amber"], "Corps target: a value older than STALE_H (72 h) was not marked stale"
     uo_ = b3_.b_reservoir(dict(ug_("00062", "NAVD88", 0.18, 829.65), now=t0_ + datetime.timedelta(days=8)))
     assert uo_ and "Unknown" in uo_["body"] and "seasonal target (" not in uo_["body"], "Corps target: a value past HIDE_H (7 days) still printed as today"
-    js_ = {"location-levels": {"location-levels": [{"name": "Allatoona.Elev.Inst.0.Top of Conservation", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"values": [[iso(ago(hours=24)), 831.9114], [iso(ago(minutes=5)), 831.6522], [iso(ago(hours=-24)), 831.4]]}]}},
-                                                   {"name": "Allatoona.Elev.Inst.0.Bottom of Operating", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"values": [[iso(ago(minutes=5)), 800], [iso(ago(hours=-24)), 799]]}]}},
+    js_ = {"location-levels": {"location-levels": [{"name": "Allatoona.Elev.Inst.0.Top of Conservation", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"interpolate": "true", "values": [[iso(ago(hours=-24)), 831.4], [iso(ago(hours=24)), 831.9114]]}]}},
+                                                   {"name": "Allatoona.Elev.Inst.0.Bottom of Operating", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"values": [[iso(ago(minutes=5)), 800], [iso(ago(hours=-24)), 800]]}]}},
                                                    {"name": "Allatoona.Elev.Inst.0.Top of Conservation Zone 2", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"values": [[iso(ago(minutes=5)), 824.7]]}]}}]}}
-    assert collect.usace_levels(js_, "Allatoona") == {"top": (831.6522, "NGVD29"), "bottom": (800.0, "NGVD29")}, "CWMS parse: zone 2 or tomorrow's (last) point taken for the target, or datum misread"
-    for bad_ in ({"location-levels": {"location-levels": []}}, {"location-levels": {"location-levels": [dict(js_["location-levels"]["location-levels"][0], values={"parameter": "Elev (m)", "segments": [{"values": [["t", 253.4]]}]})]}}):
+    cl_ = collect.usace_levels(js_, "Allatoona")
+    assert [v for _, v in cl_["top"][0]] == [831.9114, 831.4] and cl_["top"][1] == "NGVD29" and cl_["bottom"] == (800.0, "NGVD29"), "CWMS parse: zone 2 taken for the target, points out of order, or datum misread"
+    js2_ = __import__("json").loads(__import__("json").dumps(js_).replace('"interpolate": "true"', '"interpolate": "false"').replace('800], ["', '800], ["'))
+    for bad_ in (js2_, {"location-levels": {"location-levels": []}}, {"location-levels": {"location-levels": [dict(js_["location-levels"]["location-levels"][0], values={"parameter": "Elev (m)", "segments": [{"values": [["t", 253.4]]}]})]}}):
         try:
             collect.usace_levels(bad_, "Allatoona")
             raise AssertionError("CWMS parse: an empty reply or a parameter without unit ft and datum was accepted")

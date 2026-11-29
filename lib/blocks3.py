@@ -1380,6 +1380,16 @@ CWMS_LAKES = {k for k in json.load(open(os.path.join(os.path.dirname(os.path.dir
 SHIFT_MAX_FT = 0.3  # a datum shift bigger than this is not applied: the line is held
 
 
+def curve_at(pts, t):
+    """The Corps curve (sorted [[iso, ft], ...]) at time t, straight line between its points; None outside it (never carried past its ends)."""
+    p = [(parse_t(a), b) for a, b in pts]
+    for (t0, a), (t1, b) in zip(p, p[1:]):
+        if t0 <= t <= t1:
+            w = (t1 - t0).total_seconds()
+            return b if not w else a + (b - a) * (t - t0).total_seconds() / w
+    return None
+
+
 def usace_full(G):
     """The Corps seasonal target pool (CWMS 'Top of Conservation') against the USGS lake reading. Four states:
     None = this lake has no CWMS level (data/cwms-lakes.json): nothing shown. A str = unavailable, why (the page says Unknown): CWMS not read,
@@ -1388,12 +1398,17 @@ def usace_full(G):
     if not G.get("lake") or G.get("site") not in CWMS_LAKES or not G.get("sg") or not cleared("usace_cwms"):
         return None
     p = G["rec"].get("usace_pool") or {}
-    if p.get("top_ft") is None or not p.get("datum"):
+    if not p.get("curve") or not p.get("datum") or not G.get("now"):
         return "the Corps' CWMS target pool was not read in this build"
-    if G.get("now") and (G["now"] - parse_t(p["fetched_at"])).total_seconds() / 3600 > HIDE_H["usace_cwms"]:
+    if max(v for _, v in p["curve"]) - min(v for _, v in p["curve"]) < 0.1:  # Barren River Lake 2026-11-28: 552 ft all year was shown as a seasonal target, 22.5 ft off
+        return "the Corps publishes one level for the whole year here, not a seasonal target"
+    if (G["now"] - parse_t(p["fetched_at"])).total_seconds() / 3600 > HIDE_H["usace_cwms"]:
         return "the Corps' CWMS target pool was last read over %d days ago" % (HIDE_H["usace_cwms"] // 24)
     loc = ((G["rec"].get("meta") or {}).get("loc")) or {}
     vd = str(loc.get("vertical_datum") or "").replace(" ", "").upper()
+    top0 = curve_at(p["curve"], G["now"])
+    if top0 is None:
+        return "the Corps' curve read here does not cover today"
     lv = G["sg"][-1][1]
     if G["lake"] in ("62614", "72020"):
         gd = "NGVD29"
@@ -1411,12 +1426,12 @@ def usace_full(G):
         if abs(s["ft"]) > SHIFT_MAX_FT:
             return "the %s to %s shift here is %.2f ft, too large to apply" % (p["datum"], gd, s["ft"])
         shift = s["ft"]
-    top = p["top_ft"] + shift
+    top = top0 + shift
     if abs(lv - top) > 30:
         return "the reading and the Corps target are over 30 ft apart"
     bot = p.get("bottom_ft")
-    return {"top": top, "bottom": None if bot is None else bot + shift, "datum": gd, "level": lv, "gap": lv - top, "shift": shift, "from": p["datum"],
-            "age_h": (G["now"] - parse_t(p["fetched_at"])).total_seconds() / 3600 if G.get("now") else None, "p": p}
+    return {"top": top, "bottom": None if bot is None else bot + shift, "datum": gd, "level": lv, "gap": lv - top, "shift": shift, "from": p["datum"], "raw": G["sg"][-1][1], "top_raw": top0,
+            "age_h": (G["now"] - parse_t(p["fetched_at"])).total_seconds() / 3600, "p": p}
 
 
 def target_words(u):
@@ -1426,6 +1441,19 @@ def target_words(u):
     if g <= 0.2:
         return "Near " + tail
     return "About %.1f ft %s %s" % (g, "below" if u["gap"] < 0 else "above", tail)
+
+
+WHY_DIFFER = {"02393500"}  # pilot, Allatoona only (owner 2026-11-28): add a lake after its page is read
+
+
+def why_differ(G, u):
+    """Why two agencies' numbers for one lake differ: each as published, on its own base, then both on one base. '' when nothing was converted."""
+    if G["site"] not in WHY_DIFFER or u["from"] == u["datum"]:
+        return ""
+    zero = u["level"] - u["raw"]
+    gauge = ("%s ft above its gauge zero, which USGS puts %.2f ft %s %s" % ("{:,.2f}".format(u["raw"]), abs(zero), "above" if zero > 0 else "below", u["datum"])) if abs(zero) >= 0.005 else "%s ft on %s" % ("{:,.2f}".format(u["raw"]), u["datum"])
+    return ("<p><b>Why the numbers differ.</b> USGS and the Corps measure height from different zeros. USGS reads %s. The Corps publishes its target as %s ft on %s. "
+            "Both moved to %s, they are %s ft (lake) and %s ft (target).</p>" % (esc(gauge), "{:,.2f}".format(u["top_raw"]), esc(u["from"]), esc(u["datum"]), "{:,.2f}".format(u["level"]), "{:,.2f}".format(u["top"])))
 
 
 def gap_01(x):
@@ -1455,8 +1483,8 @@ def b_reservoir(G):
         if uf["bottom"] is not None:
             rows.append(("Bottom of operating pool (Corps), ft %s" % uf["datum"], "{:,.2f} ft".format(uf["bottom"])))
         conv = (" The Corps publishes %s; we added NOAA NGS NCAT's %+.2f ft shift to %s here." % (uf["from"], uf["shift"], uf["datum"])) if uf["from"] != uf["datum"] else " The Corps and USGS use the same datum here."
-        return block("reservoir", "The Corps seasonal target", "agency", '<p class="lead">%s.</p>' % target_words(uf) + table(["Measure", "Value"], "".join(tr([esc(a), b], right=(1,)) for a, b in rows), right=(1,)),
-                     "%s, %s %s 'Top of Conservation'%s, read %s; preliminary, for general information only.%s The difference is our calculation." % (src_, esc(p["office"]), esc(p["loc"]), " and 'Bottom of Operating'" if uf["bottom"] is not None else "", esc(tzl(parse_t(p["fetched_at"]), G["zone"])), conv), "usace_cwms", amber=uf["age_h"])
+        return block("reservoir", "The Corps seasonal target", "agency", '<p class="lead">%s.</p>' % target_words(uf) + table(["Measure", "Value"], "".join(tr([esc(a), b], right=(1,)) for a, b in rows), right=(1,)) + why_differ(G, uf),
+                     "%s, %s %s 'Top of Conservation'%s, read %s; preliminary, for general information only. Today's target is our straight-line reading between the Corps' dated points.%s The difference is our calculation." % (src_, esc(p["office"]), esc(p["loc"]), " and 'Bottom of Operating'" if uf["bottom"] is not None else "", esc(tzl(parse_t(p["fetched_at"]), G["zone"])), conv), "usace_cwms", amber=uf["age_h"])
     hit = lc_day(G)
     if hit:  # Lake Mead: Reclamation Lower Colorado Region's daily table
         m = dict(G["rec"]["usbr_lc"], date=hit[0], elev_ft=hit[1], content_af=hit[2])
