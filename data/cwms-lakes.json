@@ -1,7 +1,6 @@
 {
- "_note": "USGS lake gauge -> [USACE office, CWMS location] whose '<loc>.Elev.Inst.0.Top of Conservation' level is that same reservoir. Hand-checked, never fuzzy: Buford (aliases name USGS 02334400), Hartwell, Allatoona (alias GA03742) and Barren probed 2026-11-09; Allatoona re-read 2026-11-27 (13 levels, Top of Conservation 831.65 ft NGVD29). A lake not listed shows no Corps target line.",
+ "_note": "USGS lake gauge -> [USACE office, CWMS location] whose '<loc>.Elev.Inst.0.Top of Conservation' level is that same reservoir. Hand-checked, never fuzzy: Buford (aliases name USGS 02334400), Hartwell, Allatoona (alias GA03742) probed 2026-11-09; Barren (03312900, LRL) removed 2026-11-28: its Top of Conservation is 552 ft all year, not seasonal (its Bottom of Flood level falls to 528 ft by Dec 1), so the page said 22.5 ft below a seasonal target; Allatoona re-read 2026-11-27 (13 levels, Top of Conservation 831.65 ft NGVD29). Before adding a lake, read its level over a whole year: it must move with the season. A lake not listed shows no Corps target line.",
  "02334400": ["SAM", "Buford"],
  "02187010": ["SAS", "Hartwell"],
- "02393500": ["SAM", "Allatoona"],
- "03312900": ["LRL", "Barren"]
+ "02393500": ["SAM", "Allatoona"]
 }
