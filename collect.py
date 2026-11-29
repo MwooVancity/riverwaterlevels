@@ -2049,8 +2049,8 @@ def usace_levels(js, loc):
         if not m:
             raise RuntimeError("CWMS %s parameter %r is not ft on a named datum" % (x["name"], x["values"]["parameter"]))
         pts = sorted([[v[0], float(v[1])] for s in x["values"]["segments"] for v in s["values"]], key=lambda v: parse_t(v[0]))
-        if not pts:
-            raise RuntimeError("CWMS %s has no values" % x["name"])
+        if not pts or len(x["values"]["segments"]) != 1 or any(parse_t(v[0]).tzinfo is None for v in pts):  # a hole between two segments is never bridged; a time without a zone is never guessed
+            raise RuntimeError("CWMS %s: no values, more than one segment, or a time without a zone" % x["name"])
         flat = max(v for _, v in pts) - min(v for _, v in pts) < 0.1
         if key == "bottom":
             if flat:  # a moving bottom is left out, never picked at a guess

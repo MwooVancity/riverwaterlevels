@@ -1452,8 +1452,8 @@ def why_differ(G, u):
         return ""
     zero = u["level"] - u["raw"]
     gauge = ("%s ft above its gauge zero, which USGS puts %.2f ft %s %s" % ("{:,.2f}".format(u["raw"]), abs(zero), "above" if zero > 0 else "below", u["datum"])) if abs(zero) >= 0.005 else "%s ft on %s" % ("{:,.2f}".format(u["raw"]), u["datum"])
-    return ("<p><b>Why the numbers differ.</b> USGS and the Corps measure height from different zeros. USGS reads %s. The Corps publishes its target as %s ft on %s. "
-            "Both moved to %s, they are %s ft (lake) and %s ft (target).</p>" % (esc(gauge), "{:,.2f}".format(u["top_raw"]), esc(u["from"]), esc(u["datum"]), "{:,.2f}".format(u["level"]), "{:,.2f}".format(u["top"])))
+    return ("<p><b>Why the numbers differ.</b> USGS and the Corps measure height from different zeros. At %s USGS read %s. The Corps publishes its target as %s ft on %s. "
+            "Both moved to %s, they are %s ft (lake) and %s ft (target).</p>" % (esc(tzl(G["sg"][-1][0], G["zone"])), esc(gauge), "{:,.2f}".format(u["top_raw"]), esc(u["from"]), esc(u["datum"]), "{:,.2f}".format(u["level"]), "{:,.2f}".format(u["top"])))
 
 
 def gap_01(x):

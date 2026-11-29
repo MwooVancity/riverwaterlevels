@@ -386,7 +386,9 @@ def run():
     assert isinstance(b3_.usace_full(ug_("00062", "NAVD88", 0.18, 829.65, dict(up_, curve=up_["curve"][:2]))), str), "Corps target: the curve was carried past its last point"
     assert isinstance(b3_.usace_full(ug_("00062", "NAVD88", 0.18, 829.65, {"fetched_at": up_["fetched_at"], "datum": "NGVD29", "top_ft": 831.6})), str), "Corps target: an old-shape cache (one value) was shown as today"
     assert b3_.curve_at([["2026-01-01T00:00:00Z", 1.0], ["2026-01-01T00:00:00Z", 2.0]], datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)) == 2.0, "Corps curve: a repeated point divided by zero"
-    assert "USGS reads 829.65 ft above its gauge zero, which USGS puts 0.18 ft above NAVD88. The Corps publishes its target as 831.65 ft on NGVD29. Both moved to NAVD88, they are 829.83 ft (lake) and 831.73 ft (target)." in ub_["body"], "why the numbers differ: a number, base or order is wrong"
+    assert "At %s USGS read 829.65 ft above" % core_.tzl(t0_, zoneinfo.ZoneInfo("America/New_York")) in ub_["body"], "why the numbers differ: the reading carries no time"
+    assert "1.00 ft below NAVD88" in b3_.why_differ(ug_("00062", "NAVD88", -1.0, 830.65), b3_.usace_full(ug_("00062", "NAVD88", -1.0, 830.65))) and "USGS read 829.65 ft on NAVD88" in b3_.why_differ(ug_("00062", "NAVD88", 0.0, 829.65), b3_.usace_full(ug_("00062", "NAVD88", 0.0, 829.65))), "why the numbers differ: below-zero or same-base gauge wording wrong"
+    assert "USGS read 829.65 ft above its gauge zero, which USGS puts 0.18 ft above NAVD88. The Corps publishes its target as 831.65 ft on NGVD29. Both moved to NAVD88, they are 829.83 ft (lake) and 831.73 ft (target)." in ub_["body"], "why the numbers differ: a number, base or order is wrong"
     assert "Why the numbers differ" not in b3_.b_reservoir(ug_("00062", "NAVD88", 0.18, 829.65, site="02334400"))["body"], "why the numbers differ: shown outside the pilot lake"
     assert b3_.b_reservoir(dict(ug_("00062", "NAVD88", 0.18, 829.65), now=t0_ + datetime.timedelta(hours=80)))["amber"], "Corps target: a value older than STALE_H (72 h) was not marked stale"
     uo_ = b3_.b_reservoir(dict(ug_("00062", "NAVD88", 0.18, 829.65), now=t0_ + datetime.timedelta(days=8)))
@@ -396,8 +398,14 @@ def run():
                                                    {"name": "Allatoona.Elev.Inst.0.Top of Conservation Zone 2", "values": {"parameter": "Elev (ft NGVD29)", "segments": [{"values": [[iso(ago(minutes=5)), 824.7]]}]}}]}}
     cl_ = collect.usace_levels(js_, "Allatoona")
     assert [v for _, v in cl_["top"][0]] == [831.9114, 831.4] and cl_["top"][1] == "NGVD29" and cl_["bottom"] == (800.0, "NGVD29"), "CWMS parse: zone 2 taken for the target, points out of order, or datum misread"
-    js2_ = __import__("json").loads(__import__("json").dumps(js_).replace('"interpolate": "true"', '"interpolate": "false"').replace('800], ["', '800], ["'))
-    for bad_ in (js2_, {"location-levels": {"location-levels": []}}, {"location-levels": {"location-levels": [dict(js_["location-levels"]["location-levels"][0], values={"parameter": "Elev (m)", "segments": [{"values": [["t", 253.4]]}]})]}}):
+    js2_ = __import__("json").loads(__import__("json").dumps(js_).replace('"interpolate": "true"', '"interpolate": "false"'))
+    j_ = __import__("json").dumps(js_)
+    mv_ = __import__("json").loads(j_.replace("800]]", "799]]"))
+    assert "bottom" not in collect.usace_levels(mv_, "Allatoona"), "CWMS parse: a moving bottom level was picked at a guess"
+    nz_ = __import__("json").loads(j_.replace("+00:00", ""))
+    sg2_ = __import__("json").loads(j_)
+    sg2_["location-levels"]["location-levels"][0]["values"]["segments"] *= 2
+    for bad_ in (js2_, nz_, sg2_, {"location-levels": {"location-levels": []}}, {"location-levels": {"location-levels": [dict(js_["location-levels"]["location-levels"][0], values={"parameter": "Elev (m)", "segments": [{"values": [["t", 253.4]]}]})]}}):
         try:
             collect.usace_levels(bad_, "Allatoona")
             raise AssertionError("CWMS parse: an empty reply or a parameter without unit ft and datum was accepted")
