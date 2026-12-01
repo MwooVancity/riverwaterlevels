@@ -341,7 +341,7 @@ queue,13,03283500,Red River,Clay City,KY,79.9,85,61,70,"nri,nri-paddle,fame",,,h
 queue,13,01086000,Warner River,Davisville,NH,79.9,85,61,70,"nri,nri-paddle,nri-fish",,621,high,/river/warner-river/davisville/
 queue,13,12142000,North Fork Snoqualmie River,Snoqualmie Falls,WA,79.9,85,61,70,"nri,nri-paddle,nri-fish",,,high,/river/north-fork-snoqualmie-river/snoqualmie-falls/
 queue,13,02022500,Kerrs Creek,Lexington,VA,79.9,85,61,70,"nri,nri-paddle",,,high,/river/kerrs-creek/lexington/
-queue,13,05593000,Kaskaskia River,Carlyle,IL,79.8,85,61,70,"nri,nri-paddle,nri-fish",,7333,high,/river/kaskaskia-river/carlyle/
+queue,13,05593000,Kaskaskia River,Carlyle,IL,79.8,85,61,70,"nri,nri-paddle,nri-fish",retry after 2026-12-01: practice: no-usgs-rows,7333,high,/river/kaskaskia-river/carlyle/
 queue,13,04063000,Menominee River,Florence,WI,79.8,85,60,70,"nri,nri-paddle,nri-fish,fame",,7690,high,/river/menominee-river-wi/florence/
 live,13,04117500,Thornapple River,Hastings,MI,79.8,85,61,70,"nri,nri-paddle,nri-fish",,,high,/river/thornapple-river/hastings/
 live,13,05387500,Upper Iowa River,Decorah,IA,79.8,85,64,70,"nri,nri-paddle,nri-fish",,,high,/river/upper-iowa-river/decorah/
@@ -395,7 +395,7 @@ queue,15,02153551,Broad River,Below Ninetynine Island Reservoir,SC,79.2,85,60,90
 queue,15,05476000,Des Moines River,Jackson,MN,79.2,85,58,70,"nri,nri-paddle",,,auto2,/river/des-moines-river-mn/jackson/
 queue,15,13019500,Hoback River,Jackson,WY,79.2,100,58,70,"wsr-rec,wsr,fame",retry after 2026-11-30: practice: no-usgs-rows,,high,/river/hoback-river/jackson/
 queue,15,07069500,Spring River,Imboden,AR,79.1,85,56,70,"nri,nri-paddle,nri-fish,fame",,,high,/river/spring-river-ar/imboden/
-queue,15,03518500,Tellico River,Tellico Plains,TN,79.1,85,56,70,"nri,nri-paddle",,3086,high,/river/tellico-river/tellico-plains/
+queue,15,03518500,Tellico River,Tellico Plains,TN,79.1,85,56,70,"nri,nri-paddle",retry after 2026-12-01: practice: no-usgs-rows,3086,high,/river/tellico-river/tellico-plains/
 queue,15,03404500,Cumberland River,Cumberland Falls,KY,79.0,85,55,70,"nri,nri-paddle,fame",,,high,/river/cumberland-river-ky/cumberland-falls/
 queue,15,05078500,Clearwater River,Red Lake Falls,MN,79.0,85,55,70,"nri,nri-paddle,fame",,,high,/river/clearwater-river-mn/red-lake-falls/
 queue,15,07151500,Chikaskia River,Corbin,KS,79.0,85,55,70,"nri,nri-paddle,nri-fish",,,high,/river/chikaskia-river-ks/corbin/
@@ -406,7 +406,7 @@ queue,16,04027000,Bad River,Odanah,WI,79.0,85,56,70,"nri,nri-paddle,nri-fish",,,
 queue,16,08013000,Calcasieu River,Glenmora,LA,78.9,85,54,70,"nri,nri-paddle,nri-fish",,,high,/river/calcasieu-river/glenmora/
 queue,16,08032000,Neches River,Neches,TX,78.9,85,65,70,"nri,nri-paddle,nri-fish",no-usgs-rows,11648,high,/river/neches-river/neches/
 queue,16,07337900,Glover River,Glover,OK,78.9,85,54,70,"nri,nri-paddle",,,high,/river/glover-river/glover/
-queue,16,03052000,Middle Fork River,Audra,WV,78.9,85,54,70,"nri,nri-paddle",,,high,/river/middle-fork-river/audra/
+queue,16,03052000,Middle Fork River,Audra,WV,78.9,85,54,70,"nri,nri-paddle",retry after 2026-12-01: practice: no-usgs-rows,,high,/river/middle-fork-river/audra/
 queue,16,07363500,Saline River,Rye,AR,78.9,85,56,70,"nri,nri-paddle,nri-fish",,,auto2,/river/saline-river-ar/rye/
 queue,16,03331500,Tippecanoe River,Ora,IN,78.9,85,56,70,"nri,nri-paddle,nri-fish",,,auto2,/river/tippecanoe-river/ora/
 queue,16,01480015,Red Clay Creek,Stanton,DE,78.9,90,66,70,wsr,,1233,high,/river/red-clay-creek-de/stanton/
