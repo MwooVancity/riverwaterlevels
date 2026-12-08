@@ -14,7 +14,7 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 
 - ChatGPT 12-07 (docs/chatgpt-prompts/2026-12-07-why-no-traffic.md): fall sits inside Google's November core update (11-10..11-24). Do: audit top 50 pre-fall pages (Medina 6.9->76.5, Danube, Squamish first); fix waves.csv status (161 live pages marked queue); judge a week after the December update ends.
 - Answer line, most-searched first (owner 12-07, edge_tests is the rule): river height then flow, coast next tide then level. Pushed 722315e; NOT yet read live or phone-shot.
-- Google index 12-08 (all 829 inspected): 585 indexed; 61 still 'noindex' from the 11-10 crawl (Allatoona among them), 124 discovered not crawled, 57 unknown. Request indexing blocked for Claude: OWNER clicks, or re-enable task river-request-indexing.
+- Google index 12-08 (all 829 inspected): 585 indexed; 61 still 'noindex' from the 11-10 crawl (Allatoona among them), 124 discovered not crawled, 57 unknown. OWNER: Request indexing (blocked for Claude).
 
 ## Goal
 Make as much money as possible (CLAUDE.md first rule).
