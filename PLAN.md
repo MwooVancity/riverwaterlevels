@@ -25,6 +25,7 @@ CLAUDE.md "the reader".
 
 ## Dated numbers
 - Search impressions a day (API, read 11-27): about 200 until 11-19 (187); 8-19 from 11-20 to 11-26. Queries: 615 (11-12..19), 28 (11-20..27).
+- Google 11-28..12-05 (read 12-07): 12-50 impressions a day, 1 click a week, position ~60 (was ~30); home page 115 of 222. GA4 week: ChatGPT 55 sessions, direct 47, Bing 12, Google 2.
 - Bing did not fall (about 1.2K impressions a day, read 11-24).
 - Adsterra: 11-24 107 showings $0.08; 11-27 56, $0.01; 11-28 partial 18, $0.03. Banner moved up 11-27: compare full days.
 
