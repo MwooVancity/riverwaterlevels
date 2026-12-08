@@ -15,6 +15,8 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 - Candidate: Sea of Galilee level page; first its reuse terms (details: history).
 - Open Spain gaps: no Spanish consent or privacy page; Analytics consent-denied pings UNVERIFIED; first changed weekly file not yet seen.
 
+- ChatGPT 12-07 (docs/chatgpt-prompts/2026-12-07-why-no-traffic.md): fall sits inside Google's November core update (11-10..11-24). Do: audit top 50 pre-fall pages (Medina 6.9->76.5, Danube, Squamish first); fix waves.csv status (161 live pages marked queue); judge a week after the December update ends.
+
 ## Goal
 Make as much money as possible (CLAUDE.md first rule).
 Earns $0 from AdSense until approved. Plan figure after approval: $150-$250 a month average (model, 2026-11-21, made before the 11-20 fall was measured); owner goal $1,500 a month by 2027-11-10.
