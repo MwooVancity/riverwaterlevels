@@ -607,12 +607,13 @@ def hero(G, pages=None):
     # owner 2026-12-07 "biggest search volume answers on the top for all the pages forever" (keyword-tiers-water.csv: river level 255k > flow 124k; coast tide 2.07M > temperature 426k > level 250; lake level 2.4M): a river opens with its height, a coast with its next tide
     first = ('<span class="a1" data-live="lead">%s</span>' % esc(lead)) if lead else ('<span class="a1 dv">%s</span>' % esc(lead_lvl)) if lead_lvl else ""
     third = esc(strip_chip or feed_chg or (("Next tide: %s" % _nt_txt(G)) if G.get("coast") else "Direction unclear"))
-    if G.get("coast") and not strip_chip and not feed_chg and _nt_txt(G) != "Unknown":
-        first, third = '<span class="a1 dv">Next tide: %s</span>' % esc(_nt_txt(G)), esc(lead_lvl or "Water level Unknown")
-    elif lead and sg and not G.get("lake") and not G.get("coast") and not G.get("tables"):
+    if G.get("coast") and _nt_txt(G) != "Unknown":  # tide, then the level its comparison words describe, then the direction
+        first = '<span class="a1 dv">Next tide: %s</span><span class="a1 dv">%s</span>' % (esc(_nt_txt(G)), esc(lead_lvl or "Water level Unknown"))
+        third = esc(strip_chip or feed_chg or "")
+    elif lead and sg and sg[-1][0] == G["lt"] and not qual_text(sg[-1][2]) and not G.get("lake") and not G.get("coast") and not G.get("tables"):  # only a height read with the flow, unflagged: an older or qualified one keeps its own time and word on the tile
         first = '<span class="a1"><span data-cs>%s</span> %s</span>' % (stage_txt, esc(stage_unit)) + first  # data-cs: the edge and the page script refresh every [data-cs] with the new height
-    answer = ('<p class="answer" aria-label="Summary">%s<span class="a2 dv">%s</span><span class="a1 dv">%s</span>%s</p>' % (
-        first, esc(norm_txt), third, ('<span class="a3 %s">%s</span>' % (a_cls, esc(a_txt))) if a_txt else ""))
+    answer = ('<p class="answer" aria-label="Summary">%s<span class="a2 dv">%s</span>%s%s</p>' % (
+        first, esc(norm_txt), ('<span class="a1 dv">%s</span>' % third) if third else "", ('<span class="a3 %s">%s</span>' % (a_cls, esc(a_txt))) if a_txt else ""))
     answer = status_line(G, norm_txt if (p is not None or out_) and not G["feed"] else "", tile_dir_word(dir_chip) if dir_chip else "", wcls) + answer
     if c["rain"]:
         rn_ = c["rain"]
