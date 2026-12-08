@@ -672,6 +672,8 @@ def run():
     nt = r_.search(r'data-tide="([^"|]+)\|[^"]*" data-tides="([^"]*)">(\w+)', render.hero(cst, None))
     assert nt and render.parse_t(nt.group(1)) > n0 and nt.group(3) == "Low" and nt.group(2).count(";") == 1 and "data-tides" in render.TIDE_JS, "audit #15: the next tide is not after the build time, or the tile carries no tide list for the browser to step forward"
     assert "No NOAA tide prediction after this page was built" in render.hero(dict(cst, rec=dict(cst["rec"], coops=dict(cst["rec"]["coops"], hilo=[hl_(-1, 8.0, "H")]))), None), "audit #15: no future tide prediction did not say so"
+    assert r_.search(r'<p class="answer"[^>]*><span class="a1 dv">Next tide: low 1\.0 ft', render.hero(cst, None)), "owner 2026-12-07: a coast answer line must open with the next tide (most-searched answer)"
+    assert r_.search(r'<p class="answer"[^>]*><span class="a1"><span data-cs>2\.00</span> ft</span><span class="a1" data-live="lead">500 cfs', h7), "owner 2026-12-07: a river answer line must open with its height, then flow (level outsearches flow)"
     world_hub()
     nid_facts()
 
