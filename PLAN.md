@@ -8,7 +8,6 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 - Cap fix and asmrregistry kill (owner 11-27) not verified: read full UTC-day request totals for 11-28.
 - Google fall 11-20: no manual action, no security issue (11-27). Cause unproven. Compare again 12-03.
 - Spain not built (bathing list, weather warnings, per-reservoir rules): history.
-- Bug: collect.py fetch_es re-downloads hourly after a parse or zip failure.
 - NEXT BUILD: full pool + today's Corps guide curve on lake pages; live on Allatoona, Lanier, Hartwell. Next: more lakes (level must move over a year), title alias. Edge cases: datum mismatch held, no curve = no line, CWMS down = Unknown. Packet: docs/chatgpt-prompts/2026-11-27-number-one.md.
 - Candidate: Sea of Galilee level page; first its reuse terms (details: history).
 - Open Spain gaps: no Spanish consent or privacy page; Analytics consent-denied pings UNVERIFIED; first changed weekly file not yet seen.

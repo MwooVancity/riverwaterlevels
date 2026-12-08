@@ -1319,3 +1319,4 @@ Moved whole to docs/plan-history.md ("Trimmed 2026-11-28"); read before any scal
 ## Trimmed 2026-12-08
 - Spain sameness 11-27: 2 identical word pairs, 17 pairs 95%+ (history).
 - Cloudflare 100,000 requests a day is account-wide; asmrregistry used 90-95% on over-cap days, this site 7-12k (history, Trimmed 2026-11-28).
+(moved 12-08, still open) - Bug: collect.py fetch_es re-downloads hourly after a parse or zip failure.
