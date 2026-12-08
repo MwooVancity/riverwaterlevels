@@ -5,7 +5,6 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 ## NOW
 - PAUSED 11-28 to 2026-12-26 (data/release-pause-until.txt; delete to resume): new pages. Re-date data/fixed-causes.txt on restart. Open: prove the first skip; trace whether the practice release can reach main; narrow the NWS exemptions in check.py; re-read Corps terms.
 - WAITING 2026-12-03 Allatoona "Why the numbers differ" pilot (read live 11-29 04:00 UTC, /lake/allatoona-lake/): widen only after Search Console. Edge cases: negative gauge reading wording (fix before widening); "Corps publishes X" is our straight-line value (reword).
-- Cloudflare 100,000 requests a day is account-wide; asmrregistry used 90-95% on over-cap days, this site 7-12k (history, Trimmed 2026-11-28).
 - Cap fix and asmrregistry kill (owner 11-27) not verified: read full UTC-day request totals for 11-28.
 - Google fall 11-20: no manual action, no security issue (11-27). Cause unproven. Compare again 12-03.
 - Spain not built (bathing list, weather warnings, per-reservoir rules): history.
