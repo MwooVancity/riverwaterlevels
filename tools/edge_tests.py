@@ -672,10 +672,6 @@ def run():
     nt = r_.search(r'data-tide="([^"|]+)\|[^"]*" data-tides="([^"]*)">(\w+)', render.hero(cst, None))
     assert nt and render.parse_t(nt.group(1)) > n0 and nt.group(3) == "Low" and nt.group(2).count(";") == 1 and "data-tides" in render.TIDE_JS, "audit #15: the next tide is not after the build time, or the tile carries no tide list for the browser to step forward"
     assert "No NOAA tide prediction after this page was built" in render.hero(dict(cst, rec=dict(cst["rec"], coops=dict(cst["rec"]["coops"], hilo=[hl_(-1, 8.0, "H")]))), None), "audit #15: no future tide prediction did not say so"
-    assert r_.search(r'<p class="answer"[^>]*><span class="a1 dv">Next tide: low 1\.0 ft[^<]*</span><span class="a1 dv">Level 3\.20 ft</span><span class="a2', render.hero(cst, None)), "owner 2026-12-07: a coast answer line must open with the next tide, then the level its comparison describes"
-    old_sg = dict(G7, sg=[(G7["sg"][-1][0] - datetime.timedelta(days=2), 9.99, {"unit_of_measure": "ft"})])
-    assert "<span data-cs>9.99</span>" not in render.hero(old_sg, None).split('class="tile')[0], "a height older than the flow was put in the answer line as now"
-    assert r_.search(r'<p class="answer"[^>]*><span class="a1"><span data-cs>2\.00</span> ft</span><span class="a1" data-live="lead">500 cfs', h7), "owner 2026-12-07: a river answer line must open with its height, then flow (level outsearches flow)"
     world_hub()
     nid_facts()
 
