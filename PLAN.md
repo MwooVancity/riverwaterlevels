@@ -7,7 +7,6 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 - WAITING 2026-12-03 Allatoona "Why the numbers differ" pilot (read live 11-29 04:00 UTC, /lake/allatoona-lake/): widen only after Search Console. Edge cases: negative gauge reading wording (fix before widening); "Corps publishes X" is our straight-line value (reword).
 - Cloudflare 100,000 requests a day is account-wide; asmrregistry used 90-95% on over-cap days, this site 7-12k (history, Trimmed 2026-11-28).
 - Cap fix and asmrregistry kill (owner 11-27) not verified: read full UTC-day request totals for 11-28.
-- Spain sameness 11-27: 2 identical word pairs, 17 pairs 95%+ (history).
 - Google fall 11-20: no manual action, no security issue (11-27). Cause unproven. Compare again 12-03.
 - Spain not built (bathing list, weather warnings, per-reservoir rules): history.
 - Bug: collect.py fetch_es re-downloads hourly after a parse or zip failure.
@@ -16,6 +15,7 @@ History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed
 - Open Spain gaps: no Spanish consent or privacy page; Analytics consent-denied pings UNVERIFIED; first changed weekly file not yet seen.
 
 - ChatGPT 12-07 (docs/chatgpt-prompts/2026-12-07-why-no-traffic.md): fall sits inside Google's November core update (11-10..11-24). Do: audit top 50 pre-fall pages (Medina 6.9->76.5, Danube, Squamish first); fix waves.csv status (161 live pages marked queue); judge a week after the December update ends.
+- Answer line, most-searched first (owner 12-07, edge_tests is the rule): river height then flow, coast next tide then level. Pushed 722315e; NOT yet read live or phone-shot.
 
 ## Goal
 Make as much money as possible (CLAUDE.md first rule).

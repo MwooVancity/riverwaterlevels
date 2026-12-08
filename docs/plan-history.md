@@ -1315,3 +1315,6 @@ Moved whole to docs/plan-history.md ("Trimmed 2026-11-28"); read before any scal
 9. Say "send" and Claude emails AirNow one line (site, URL, contact@); optional.
 10. Free sign-ups in your name before those countries: SEPA (Scotland), OPW courtesy email (Ireland), NRW key (Wales); later Norway NVE, NZ Canterbury.
 - Decisions that stay yours: publisher name, pages to Google beyond 25 a day, ads and consent, keys, money, cutting a block.
+
+## Trimmed 2026-12-08
+- Spain sameness 11-27: 2 identical word pairs, 17 pairs 95%+ (history).
