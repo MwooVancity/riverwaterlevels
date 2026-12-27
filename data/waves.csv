@@ -406,7 +406,7 @@ queue,16,04027000,Bad River,Odanah,WI,79.0,85,56,70,"nri,nri-paddle,nri-fish",,,
 live,16,08013000,Calcasieu River,Glenmora,LA,78.9,85,54,70,"nri,nri-paddle,nri-fish",,,high,/river/calcasieu-river/glenmora/
 queue,16,08032000,Neches River,Neches,TX,78.9,85,65,70,"nri,nri-paddle,nri-fish",no-usgs-rows,11648,high,/river/neches-river/neches/
 live,16,07337900,Glover River,Glover,OK,78.9,85,54,70,"nri,nri-paddle",,,high,/river/glover-river/glover/
-queue,16,03052000,Middle Fork River,Audra,WV,78.9,85,54,70,"nri,nri-paddle",,,high,/river/middle-fork-river/audra/
+live,16,03052000,Middle Fork River,Audra,WV,78.9,85,54,70,"nri,nri-paddle",,,high,/river/middle-fork-river/audra/
 queue,16,07363500,Saline River,Rye,AR,78.9,85,56,70,"nri,nri-paddle,nri-fish",,,auto2,/river/saline-river-ar/rye/
 queue,16,03331500,Tippecanoe River,Ora,IN,78.9,85,56,70,"nri,nri-paddle,nri-fish",,,auto2,/river/tippecanoe-river/ora/
 queue,16,01480015,Red Clay Creek,Stanton,DE,78.9,90,66,70,wsr,,1233,high,/river/red-clay-creek-de/stanton/
@@ -414,35 +414,35 @@ queue,16,03305000,Green River,Mckinney,KY,78.9,100,61,70,fame,,,high,/river/gree
 queue,16,01098500,Cochituate Brook,Below Lake Cochituate At Framingham,MA,78.9,100,78,60,"wsr-rec,wsr,tail",,,auto2,/river/cochituate-brook/below-lake-cochituate-at-framingham/
 queue,16,10312150,Carson River,Below Lahontan Reservoir Near Fallon,NV,78.8,70,65,90,"tail,fame",,,high,/river/carson-river/below-lahontan-reservoir-near-fallon/
 live,16,08167800,Guadalupe River,Sattler,TX,78.8,100,75,70,fame,,,high,/river/guadalupe-river-tx/sattler/
-queue,16,02376500,Perdido River,Barrineau Park,FL,78.8,85,54,70,"nri,nri-paddle",,,high,/river/perdido-river/barrineau-park/
+live,16,02376500,Perdido River,Barrineau Park,FL,78.8,85,54,70,"nri,nri-paddle",,,high,/river/perdido-river/barrineau-park/
 queue,16,03065000,Dry Fork,Hendricks,WV,78.8,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/dry-fork/hendricks/
-queue,16,01381000,Rockaway River,Below Reservoir At Boonton,NJ,78.8,65,81,90,tail,,,high,/river/rockaway-river/below-reservoir-at-boonton/
+live,16,01381000,Rockaway River,Below Reservoir At Boonton,NJ,78.8,65,81,90,tail,,,high,/river/rockaway-river/below-reservoir-at-boonton/
 queue,16,11383500,Deer Creek,Vina,CA,78.8,85,55,70,"nri,nri-paddle,nri-fish",,,auto2,/river/deer-creek-ca/vina/
 live,16,05331833,Namekagon River,Leonards,WI,78.8,100,47,70,"wsr-rec,wsr,fame",,,high,/river/namekagon-river/leonards/
 live,16,13302500,Salmon River,Salmon,ID,78.7,100,58,40,"nri,nri-fish,fame",,,high,/river/salmon-river-id/salmon/
-queue,16,08048000,West Fork Trinity River,Fort Worth,TX,78.7,70,98,70,fame,,,high,/river/west-fork-trinity-river/fort-worth/
+live,16,08048000,West Fork Trinity River,Fort Worth,TX,78.7,70,98,70,fame,,,high,/river/west-fork-trinity-river/fort-worth/
 queue,16,02192000,Broad River,Bell,GA,78.7,85,53,70,"nri,nri-paddle,fame",,,high,/river/broad-river-ga/bell/
 queue,16,03410500,South Fork Cumberland River,Stearns,KY,78.7,85,53,70,"nri,nri-paddle,fame",,,high,/river/south-fork-cumberland-river-ky/stearns/
 queue,16,02439400,Buttahatchee River,Aberdeen,MS,78.7,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/buttahatchee-river-ms/aberdeen/
-queue,17,08014500,Ouiska Chitto Creek,Oberlin,LA,78.7,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/ouiska-chitto-creek/oberlin/
+live,17,08014500,Ouiska Chitto Creek,Oberlin,LA,78.7,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/ouiska-chitto-creek/oberlin/
 queue,17,03303000,Blue River,White Cloud,IN,78.7,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/blue-river-in/white-cloud/
 queue,17,03184500,New River,Hinton,WV,78.7,100,60,40,"nri,nri-paddle,nri-fish,fame",,,auto2,/river/new-river-wv/hinton/
 queue,17,01365000,Rondout Creek,Lowes Corners,NY,78.7,85,53,70,"nri,nri-paddle,nri-fish",,,high,/river/rondout-creek/lowes-corners/
 queue,17,01479820,Red Clay Creek,Kennett Square,PA,78.7,90,65,70,wsr,,1233,high,/river/red-clay-creek-pa/kennett-square/
 queue,17,14359000,Rogue River,Raygold Near Central Point,OR,78.6,100,74,70,"nri,fame",,,high,/river/rogue-river-or/raygold-near-central-point/
-queue,17,05244000,Crow Wing River,Nimrod,MN,78.6,85,53,70,"nri,nri-paddle,nri-fish",,2284,high,/river/crow-wing-river/nimrod/
+live,17,05244000,Crow Wing River,Nimrod,MN,78.6,85,53,70,"nri,nri-paddle,nri-fish",,2284,high,/river/crow-wing-river/nimrod/
 queue,17,07230000,Little River,Below Lake Thunderbird Near Norman,OK,78.6,65,79,90,tail,,,high,/river/little-river-ok/below-lake-thunderbird-near-norman/
 live,17,04127800,Jordan River,East Jordan,MI,78.6,85,52,70,"nri,nri-paddle,nri-fish",,,high,/river/jordan-river/east-jordan/
 queue,17,11097000,Big Tujunga Creek,Below Hansen Dam,CA,78.6,65,80,90,tail,,,auto2,/river/big-tujunga-creek/below-hansen-dam/
 queue,17,04122200,White River,Whitehall,MI,78.5,85,52,70,"nri,nri-paddle,nri-fish",,,high,/river/white-river-mi/whitehall/
 queue,17,02054500,Roanoke River,Lafayette,VA,78.5,100,73,70,fame,,,high,/river/roanoke-river-va/lafayette/
 queue,17,03612000,Cache River,Forman,IL,78.5,85,52,70,"nri,nri-paddle,nri-fish",,,high,/river/cache-river-il/forman/
-queue,17,02380500,Coosawattee River,Ellijay,GA,78.5,85,52,70,"nri,nri-paddle",,,high,/river/coosawattee-river/ellijay/
+live,17,02380500,Coosawattee River,Ellijay,GA,78.5,85,52,70,"nri,nri-paddle",,,high,/river/coosawattee-river/ellijay/
 queue,17,01478245,White Clay Creek,Strickersville,PA,78.5,90,72,70,"wsr-fish,wsr",,,high,/river/white-clay-creek-pa/strickersville/
 queue,17,03453500,French Broad River,Marshall,NC,78.4,100,73,70,"nri,nri-paddle,nri-fish,fame",,,high,/river/french-broad-river-nc/marshall/
-queue,17,04056500,Manistique River,Manistique,MI,78.4,85,51,70,"nri,nri-paddle,nri-fish",,,high,/river/manistique-river/manistique/
+live,17,04056500,Manistique River,Manistique,MI,78.4,85,51,70,"nri,nri-paddle,nri-fish",,,high,/river/manistique-river/manistique/
 queue,17,08047500,Clear Fork Trinity River,Fort Worth,TX,78.4,70,96,70,fame,,,high,/river/clear-fork-trinity-river/fort-worth/
-queue,17,03503000,Little Tennessee River,Needmore,NC,78.4,85,51,70,"nri,nri-paddle,fame",,,high,/river/little-tennessee-river/needmore/
+live,17,03503000,Little Tennessee River,Needmore,NC,78.4,85,51,70,"nri,nri-paddle,fame",,,high,/river/little-tennessee-river/needmore/
 live,17,02487500,Strong River,D`lo,MS,78.4,85,51,70,"nri,nri-paddle",,,high,/river/strong-river/d-lo/
 queue,17,04150500,Cass River,Cass City,MI,78.4,85,51,70,"nri,nri-paddle,nri-fish",,,high,/river/cass-river/cass-city/
 queue,17,03409500,Clear Fork,Robbins,TN,78.4,85,51,70,"nri,nri-paddle",,,high,/river/clear-fork-tn/robbins/
@@ -454,7 +454,7 @@ queue,18,11085000,San Gabriel River,Below Santa Fe Dam Near Baldwin Peak,CA,78.4
 queue,18,11463200,Big Sulphur Creek,Cloverdale,CA,78.4,85,63,70,"nri,nri-paddle,nri-fish",,,auto2,/river/big-sulphur-creek/cloverdale/
 live,18,05292000,Minnesota River,Ortonville,MN,78.3,85,50,70,"nri,nri-paddle,nri-fish",,,high,/river/minnesota-river/ortonville/
 live,18,04213500,Cattaraugus Creek,Gowanda,NY,78.3,85,50,70,"nri,nri-paddle,nri-fish",,,high,/river/cattaraugus-creek/gowanda/
-queue,18,01529950,Chemung River,Corning,NY,78.3,85,67,70,"nri,nri-paddle,nri-fish",,,high,/river/chemung-river/corning/
+live,18,01529950,Chemung River,Corning,NY,78.3,85,67,70,"nri,nri-paddle,nri-fish",,,high,/river/chemung-river/corning/
 live,18,02379500,Cartecay River,Ellijay,GA,78.3,85,52,70,"nri,nri-paddle",,,high,/river/cartecay-river/ellijay/
 queue,18,14153500,Coast Fork Willamette River,Below Cottage Grove Dam,OR,78.3,70,62,90,"tail,fame",,,high,/river/coast-fork-willamette-river/below-cottage-grove-dam/
 queue,18,04128990,Pigeon River,Vanderbilt,MI,78.3,85,51,70,"nri,nri-paddle,nri-fish",,,high,/river/pigeon-river-mi/vanderbilt/
@@ -473,26 +473,26 @@ queue,18,04101370,Judy Creek,South Bend,IN,78.1,85,80,70,"nri,nri-paddle,nri-fis
 queue,18,06337000,Little Missouri River,Watford City,ND,78.0,100,53,40,"nri,fame",,,high,/river/little-missouri-river-nd/watford-city/
 queue,18,05340500,Saint Croix River,Saint Croix Falls,WI,78.0,100,53,40,"wsr-rec,wsr",,,high,/river/saint-croix-river-wi/saint-croix-falls/
 live,18,02338000,Chattahoochee River,Whitesburg,GA,78.0,100,70,70,fame,,,high,/river/chattahoochee-river/whitesburg/
-queue,18,11123000,Santa Ynez River,Below Gibraltar Dam Near Santa Barbara,CA,78.0,65,75,90,tail,,,high,/river/santa-ynez-river/below-gibraltar-dam-near-santa-barbara/
+live,18,11123000,Santa Ynez River,Below Gibraltar Dam Near Santa Barbara,CA,78.0,65,75,90,tail,,,high,/river/santa-ynez-river/below-gibraltar-dam-near-santa-barbara/
 queue,19,14158850,Mckenzie River,Below Trail Branch Dam Near Belknap Springs,OR,78.0,90,0,90,"wsr,tail,fame",,,high,/river/mckenzie-river/below-trail-branch-dam-near-belknap-springs/
 queue,19,03234300,Paint Creek,Chillicothe,OH,78.0,85,70,70,"nri,nri-paddle,nri-fish","retry after 2026-11-07: release undone 2026-11-07, the refresh did not pass with it",,high,/river/paint-creek/chillicothe/
 queue,19,03350700,Stony Creek,Noblesville,IN,78.0,75,80,70,"nri,nri-fish",,,high,/river/stony-creek-in/noblesville/
 live,19,12041200,Hoh River,Us Highway 101 Near Forks,WA,78.0,85,50,70,"nri,nri-paddle,nri-fish",,,auto2,/river/hoh-river/us-highway-101-near-forks/
-queue,19,14189000,Santiam River,Jefferson,OR,77.9,75,78,70,"nri,nri-fish",,,high,/river/santiam-river/jefferson/
-queue,19,05438500,Kishwaukee River,Belvidere,IL,77.9,75,78,70,"nri,nri-fish",,,high,/river/kishwaukee-river/belvidere/
+live,19,14189000,Santiam River,Jefferson,OR,77.9,75,78,70,"nri,nri-fish",,,high,/river/santiam-river/jefferson/
+live,19,05438500,Kishwaukee River,Belvidere,IL,77.9,75,78,70,"nri,nri-fish",,,high,/river/kishwaukee-river/belvidere/
 queue,19,01526500,Tioga River,Erwins,NY,77.9,85,63,70,"nri,nri-paddle,nri-fish",,,high,/river/tioga-river-ny/erwins/
 queue,19,07185765,Spring River,Carthage,MO,77.9,85,70,70,"nri,nri-paddle,nri-fish,fame",,,high,/river/spring-river-mo/carthage/
 queue,19,04106500,Portage Creek,Kalamazoo,MI,77.9,85,80,70,"nri,nri-paddle,nri-fish",,,high,/river/portage-creek/kalamazoo/
 live,19,03271500,Great Miami River,Miamisburg,OH,77.8,75,77,70,"nri,nri-fish,fame",,,high,/river/great-miami-river/miamisburg/
 queue,19,13344500,Tucannon River,Starbuck,WA,77.8,85,47,70,"nri,nri-paddle,nri-fish",,,high,/river/tucannon-river/starbuck/
-queue,19,02160700,Enoree River,Whitmire,SC,77.8,85,55,70,"nri,nri-paddle",,,high,/river/enoree-river/whitmire/
+live,19,02160700,Enoree River,Whitmire,SC,77.8,85,55,70,"nri,nri-paddle",,,high,/river/enoree-river/whitmire/
 queue,19,01547100,Spring Creek,Milesburg,PA,77.8,100,69,70,fame,,,high,/river/spring-creek-pa/milesburg/
 queue,19,11463900,Maacama Creek,Kellogg,CA,77.8,85,78,70,"nri,nri-paddle,nri-fish",,,auto2,/river/maacama-creek/kellogg/
 queue,19,13050500,Henrys Fork,Saint Anthony,ID,77.7,100,68,70,fame,,,high,/river/henrys-fork-id/saint-anthony/
 queue,19,03082500,Youghiogheny River,Connellsville,PA,77.7,100,68,70,fame,,24571,high,/river/youghiogheny-river-pa/connellsville/
 queue,19,01483700,Saint Jones River,Dover,DE,77.7,75,76,70,"nri,nri-fish",,,high,/river/saint-jones-river/dover/
 queue,19,08062000,East Fork Trinity River,Crandall,TX,77.6,70,91,70,fame,,,high,/river/east-fork-trinity-river/crandall/
-queue,19,01403060,Raritan River,Below Calco Dam At Bound Brook,NJ,77.6,65,73,90,tail,,,high,/river/raritan-river/below-calco-dam-at-bound-brook/
+queue,19,01403060,Raritan River,Below Calco Dam At Bound Brook,NJ,77.6,65,73,90,tail,"page-check: an NWS forecast point code (ALLP1) in reader text outside Source: ... 8:30 PM EST Flood 2 NE Ramtown, NJ The Manasquan River at Allenwood (ALLP1) went into flood stage. Dec 2...",,high,/river/raritan-river/below-calco-dam-at-bound-brook/
 queue,19,12302055,Fisher River,Libby,MT,77.6,85,48,70,"nri,nri-paddle,nri-fish",,509,high,/river/fisher-river/libby/
 queue,19,03584600,Elk River,Prospect,TN,77.6,85,56,70,"nri,nri-paddle,nri-fish",,,high,/river/elk-river-tn/prospect/
 queue,19,01525500,Canisteo River,West Cameron,NY,77.6,85,54,70,"nri,nri-paddle,nri-fish",,1133,high,/river/canisteo-river/west-cameron/

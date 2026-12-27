@@ -410,3 +410,17 @@ https://riverwaterlevels.com/river/south-fork-boise-river/anderson-ranch-dam/
 https://riverwaterlevels.com/river/susquehanna-river-md/conowingo/
 https://riverwaterlevels.com/river/tellico-river/tellico-plains/
 https://riverwaterlevels.com/river/thunder-bay-river/herron-road-near-bolton/
+https://riverwaterlevels.com/river/chemung-river/corning/
+https://riverwaterlevels.com/river/coosawattee-river/ellijay/
+https://riverwaterlevels.com/river/crow-wing-river/nimrod/
+https://riverwaterlevels.com/river/enoree-river/whitmire/
+https://riverwaterlevels.com/river/kishwaukee-river/belvidere/
+https://riverwaterlevels.com/river/little-tennessee-river/needmore/
+https://riverwaterlevels.com/river/manistique-river/manistique/
+https://riverwaterlevels.com/river/middle-fork-river/audra/
+https://riverwaterlevels.com/river/ouiska-chitto-creek/oberlin/
+https://riverwaterlevels.com/river/perdido-river/barrineau-park/
+https://riverwaterlevels.com/river/rockaway-river/below-reservoir-at-boonton/
+https://riverwaterlevels.com/river/santa-ynez-river/below-gibraltar-dam-near-santa-barbara/
+https://riverwaterlevels.com/river/santiam-river/jefferson/
+https://riverwaterlevels.com/river/west-fork-trinity-river/fort-worth/
