@@ -69,6 +69,12 @@ def scores():
         return {}
 
 
+def hidden():
+    """Pages hidden from Google on purpose (data/google-hide.txt), as main has them: never ask Google to index these."""
+    r = subprocess.run(["git", "show", "origin/main:data/google-hide.txt"], cwd=ROOT, capture_output=True, text=True)
+    return [SITE + l.strip() for l in r.stdout.splitlines() if l.strip()] if r.returncode == 0 else []
+
+
 def local_done():
     return [l.strip() for l in open(F["done"], encoding="utf-8")] if os.path.exists(F["done"]) else []
 
@@ -83,7 +89,7 @@ if __name__ == "__main__":
         assert rank("Crawled - currently not indexed") is None and rank("Discovered - currently not indexed") == 1, "reindex: a page Google crawled and declined was asked again, or a never-crawled one was dropped"
         print("selftest OK")
     elif a[:1] == ["next"]:
-        print("\n".join(pick(main_copy("queue"), main_copy("new"), main_copy("done") + local_done(), int(a[1]) if a[1:] else 10, inspected(), scores())))
+        print("\n".join(pick(main_copy("queue"), main_copy("new"), main_copy("done") + local_done() + hidden(), int(a[1]) if a[1:] else 10, inspected(), scores())))
     elif a[:1] == ["done"]:
         with open(F["done"], "a", encoding="utf-8") as f:
             for u in a[1:]:

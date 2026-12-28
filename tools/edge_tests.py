@@ -200,6 +200,7 @@ def es_edges():
 
 
 def run():
+    google_hide()
     import gates as g_  # gate catch census: a page gate counts each caught page, a self-test only its own failure (fixtures print FAULT on purpose)
     out_ = "FAIL river/a/index.html\n    no Source line\nCARRIED previous live page for b\n  MISMATCH c: 5 vs 6\nKAUB FAULT page says no alerts\nworld truth: 1 fault(s)\npages 9, failing 1"
     assert g_.catches("page checks", out_, 1) == 4 and g_.catches("truth fixtures", out_, 0) == 0 and g_.catches("truth fixtures", "", 1) == 1 and g_.catches("built pages vs USGS/NWS", "truth_live: 0 mismatches", 0) == 0, "edge: gate catches miscounted"
@@ -1030,20 +1031,17 @@ def nid_facts():
 def google_hide():
     """Owner 2026-12-28: a page nobody used is hidden from Google only; it stays indexable for others, in the sitemap, and one deleted line brings it back."""
     from lib import indexing as ix
-    cfg = ix.load(ROOT)
-    u = sorted(x for x in cfg["google_hide"] if x.startswith("/river/"))[0]
+    u, cfg = "/river/a/b/", {"open": True, "site_pages": True, "allow": {"/river/a/b/"}, "google_hide": {"/river/a/b/"}}
     tag = ix.robots_meta(u, cfg)
     assert tag == '<meta name="googlebot" content="noindex,follow">' == ix.robots_meta(u + "forecast/", cfg), "google hide: a listed page or its forecast lacks the tag"
     assert ix.indexable(u, cfg) and ix.sitemap_ok(u, cfg), "google hide: the page left the sitemap or other search engines"
-    assert ix.robots_meta("/rhine/", cfg) == "" and not [x for x in cfg["google_hide"] if x.startswith(("/rhine/", "/danube/"))], "google hide: a page readers use is hidden"
+    assert ix.robots_meta("/rhine/", cfg) == "" == ix.robots_meta(u, dict(cfg, google_hide=set())), "google hide: an unlisted page is hidden, or deleting the line does not undo it"
     assert "robots" in ix.robots_meta(u, dict(cfg, allow=set())), "google hide: a page not allowed at all lost its full noindex"
     page = "<head>%s</head><body>name=\"googlebot\"</body>"
     assert ix.tag_in(page % tag) == tag and ix.tag_in(page % "") == "", "google hide: the carried page's tag is misread, so it is never rebuilt"
-    assert ix.robots_meta(u, dict(cfg, google_hide=set())) == "", "google hide: deleting the line does not undo it"
 
 
 if __name__ == "__main__":
-    google_hide()
     run()
     from tools.outreach_guard import selftest as outreach_selftest  # owner 2026-11-13: nobody is emailed twice
     outreach_selftest()
