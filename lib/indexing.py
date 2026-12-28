@@ -2,6 +2,7 @@
 - open false (the pre-launch hold): the production hosts send X-Robots-Tag: noindex for every page (templates/_headers) and every page also carries <meta name="robots" content="noindex,follow">.
 - open true: the header rule for the production hosts is removed. A page is indexable only when it is allowed: gauge pages (and their Forecast page) only if the gauge URL is in "allow";
   every other page (home, state, river hubs, trust pages, status) only if "site_pages" is true. Every other page keeps <meta name="robots" content="noindex,follow"> and is left out of sitemap.xml.
+- data/google-hide.txt (owner 2026-12-28): one URL a line, a page with no search click and at most one visit. It stays online, in the sitemap and on Bing, and carries a noindex for Google only. Delete the line to undo.
 - To pull a batch back: remove its URLs from "allow" (or set open false) and deploy; the next 30-minute refresh serves noindex for them. Search engines drop a page only after they recrawl it, so this is fast to apply and slow to take effect: release small batches."""
 import json, os, re
 
@@ -16,6 +17,11 @@ def load(root):
         cfg.update(json.load(open(p, encoding="utf-8")))
     cfg["allow"] = set(cfg.get("allow") or [])
     cfg["pulled"] = set(cfg.get("pulled") or [])  # any page pulled by hand (open_wave --pull): world pages are site pages, so the allow list alone could not pull one
+    try:
+        with open(os.path.join(root, "data", "google-hide.txt"), encoding="utf-8") as f:
+            cfg["google_hide"] = {l.strip() for l in f if l.strip()}
+    except OSError:
+        cfg["google_hide"] = set()
     try:  # owner 2026-11-09 "pages that slip through gates": a world feed listed in data/world-pages.json with "hold" stays noindex (and off the sitemap), hub and pages, until its phone review passes
         cfg["held"] = tuple("/%s/" % w["slug"] for w in json.load(open(os.path.join(root, "data", "world-pages.json"), encoding="utf-8")) if w.get("hold"))
     except (OSError, ValueError, KeyError, TypeError):
@@ -45,7 +51,15 @@ def indexable(url, cfg):
 
 
 def robots_meta(url, cfg):
-    return "" if indexable(url, cfg) else '<meta name="robots" content="noindex,follow">'
+    if not indexable(url, cfg):
+        return '<meta name="robots" content="noindex,follow">'
+    return '<meta name="googlebot" content="noindex,follow">' if url.replace("forecast/", "") in cfg.get("google_hide", ()) else ""
+
+
+def tag_in(html):
+    """The index tag a built page carries in its <head>, or ""."""
+    m = re.search(r'<meta name="(?:robots|googlebot)" content="noindex,follow">', html.split("</head>")[0])
+    return m.group(0) if m else ""
 
 
 def sitemap_ok(url, cfg):

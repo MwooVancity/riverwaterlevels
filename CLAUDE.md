@@ -22,7 +22,7 @@ After 5 seconds on a phone a person can say what the water is doing. First scree
 Before any build and on "what's missing", state for this site (measured), owner, next action: 1 Demand 2 Intent 3 Better than #1 4 Trust 5 Links (who, by name) 6 Discovery 7 Click 8 Experience 9 Proof. "Not started" goes before polish.
 
 ## HARD: fix thin pages, never cut them (owner 2026-11-15)
-A live page judged thin is fixed with more of its own data, a clearer answer, better links; never deleted or noindexed. Limits: a wrong number is held until fixed; a page with nothing of its own is not built. `tools/fix_list.py`.
+A live page judged thin is fixed with more of its own data, a clearer answer, better links; never deleted. (12-28) A page nobody used may be hidden from Google only: `data/google-hide.txt`. Limits: a wrong number is held until fixed; a page with nothing of its own is not built. `tools/fix_list.py`.
 
 ## Owner decisions (2026)
 1. (11-01) Ad money orders what passes the tests.

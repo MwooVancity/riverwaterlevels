@@ -1027,7 +1027,23 @@ def nid_facts():
         assert b3n.b_dam_facts(old)["amber"] and not b3n.b_dam_facts(Gd(m))["amber"], "NID: an 80-day-old record was not marked old"
 
 
+def google_hide():
+    """Owner 2026-12-28: a page nobody used is hidden from Google only; it stays indexable for others, in the sitemap, and one deleted line brings it back."""
+    from lib import indexing as ix
+    cfg = ix.load(ROOT)
+    u = sorted(x for x in cfg["google_hide"] if x.startswith("/river/"))[0]
+    tag = ix.robots_meta(u, cfg)
+    assert tag == '<meta name="googlebot" content="noindex,follow">' == ix.robots_meta(u + "forecast/", cfg), "google hide: a listed page or its forecast lacks the tag"
+    assert ix.indexable(u, cfg) and ix.sitemap_ok(u, cfg), "google hide: the page left the sitemap or other search engines"
+    assert ix.robots_meta("/rhine/", cfg) == "" and not [x for x in cfg["google_hide"] if x.startswith(("/rhine/", "/danube/"))], "google hide: a page readers use is hidden"
+    assert "robots" in ix.robots_meta(u, dict(cfg, allow=set())), "google hide: a page not allowed at all lost its full noindex"
+    page = "<head>%s</head><body>name=\"googlebot\"</body>"
+    assert ix.tag_in(page % tag) == tag and ix.tag_in(page % "") == "", "google hide: the carried page's tag is misread, so it is never rebuilt"
+    assert ix.robots_meta(u, dict(cfg, google_hide=set())) == "", "google hide: deleting the line does not undo it"
+
+
 if __name__ == "__main__":
+    google_hide()
     run()
     from tools.outreach_guard import selftest as outreach_selftest  # owner 2026-11-13: nobody is emailed twice
     outreach_selftest()

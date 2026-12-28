@@ -3,7 +3,7 @@
 History: `docs/plan-history.md` (the whole pre-trim file is there under "Trimmed 2026-11-27"). Rules: `CLAUDE.md`.
 
 ## NOW
-- PAUSED again 12-28 to 2027-03-31 (owner; data/release-pause-until.txt): new pages. Work goes to Rhine and Danube (74 of 118 Bing clicks). Re-date data/fixed-causes.txt on restart. Open: prove the first skip; trace whether the practice release can reach main; narrow the NWS exemptions in check.py; re-read Corps terms.
+- PAUSED again 12-28 to 2027-03-31 (owner; data/release-pause-until.txt): new pages. 477 unused pages hidden from Google only (data/google-hide.txt). Re-date data/fixed-causes.txt on restart. Open: prove the first skip; trace whether the practice release can reach main; narrow the NWS exemptions in check.py; re-read Corps terms.
 - WAITING 2026-12-03 Allatoona "Why the numbers differ" pilot (read live 11-29 04:00 UTC, /lake/allatoona-lake/): widen only after Search Console. Edge cases: negative gauge reading wording (fix before widening); "Corps publishes X" is our straight-line value (reword).
 - Cap fix and asmrregistry kill (owner 11-27) not verified: read full UTC-day request totals for 11-28.
 - Google fall 11-20: no manual action, no security issue (11-27). Cause unproven. Compare again 12-03.
